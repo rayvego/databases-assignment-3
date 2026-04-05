@@ -1,5 +1,5 @@
 """
-SQL Indexing Benchmark — CheckInOut Hostel Management System
+SQL Indexing Benchmark - CheckInOut Hostel Management System
 Compares query performance before and after adding indexes on a large synthetic dataset.
 """
 
@@ -195,7 +195,7 @@ def seed(conn):
         [(f"user{i}", "hash", "user") for i in range(1, N_USERS + 1)]
     )
 
-    # allocations — 50k rows
+    # allocations - 50k rows
     cur.executemany(
         "INSERT INTO allocation (student_id, room_id, check_in_date, status) VALUES (?,?,?,?)",
         [(random.randint(1, N_STUDENTS), random.randint(1, N_ROOMS),
@@ -203,7 +203,7 @@ def seed(conn):
          for _ in range(50_000)]
     )
 
-    # gate passes — 50k rows
+    # gate passes - 50k rows
     cur.executemany(
         "INSERT INTO gate_pass (student_id, out_time, expected_in_time, reason, status) VALUES (?,?,?,?,?)",
         [(random.randint(1, N_STUDENTS), "2024-06-01 08:00",
@@ -211,7 +211,7 @@ def seed(conn):
          for _ in range(50_000)]
     )
 
-    # maintenance requests — 20k rows
+    # maintenance requests - 20k rows
     cur.executemany(
         "INSERT INTO maintenance_request (room_id, reported_by, title, description, priority, status) VALUES (?,?,?,?,?,?)",
         [(random.randint(1, N_ROOMS), random.randint(1, N_STUDENTS),
@@ -219,7 +219,7 @@ def seed(conn):
          for _ in range(20_000)]
     )
 
-    # fee payments — 50k rows
+    # fee payments - 50k rows
     cur.executemany(
         "INSERT INTO fee_payment (student_id, amount, payment_date, payment_type, status) VALUES (?,?,?,?,?)",
         [(random.randint(1, N_STUDENTS), random.uniform(1000, 50000),
@@ -227,7 +227,7 @@ def seed(conn):
          for _ in range(50_000)]
     )
 
-    # audit log — 100k rows
+    # audit log - 100k rows
     cur.executemany(
         "INSERT INTO audit_log (table_name, action, record_id, performed_by) VALUES (?,?,?,?)",
         [(random.choice(tables), random.choice(actions),

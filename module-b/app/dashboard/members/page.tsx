@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api, useAuth } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface Member {
   memberId: number;
@@ -129,7 +129,7 @@ export default function MembersPage() {
   };
 
   const formatDate = (val?: string | number | null) => {
-    if (!val) return "—";
+    if (!val) return "-";
     const d = new Date(typeof val === "number" ? val * 1000 : val);
     return isNaN(d.getTime()) ? String(val) : d.toLocaleDateString();
   };
@@ -327,7 +327,7 @@ export default function MembersPage() {
                                 address:{" "}
                               </span>
                               <span className="text-foreground">
-                                {m.address || "—"}
+                                {m.address || "-"}
                               </span>
                             </div>
                             <div>

@@ -1,15 +1,16 @@
 from graphviz import Digraph
 import math
 
+
 # node works as both leaf and internal depending on the flag
 class BPlusTreeNode:
     def __init__(self, order, is_leaf=True):
         self.order = order
         self.is_leaf = is_leaf
         self.keys = []
-        self.values = []      # only used in leaves
-        self.children = []    # only used in internal nodes
-        self.next = None      # leaf linked list pointer
+        self.values = []  # only used in leaves
+        self.children = []  # only used in internal nodes
+        self.next = None  # leaf linked list pointer
 
     def is_full(self):
         # full when keys hit the limit
@@ -93,16 +94,19 @@ class BPlusTree:
         else:
             # push-up: middle key leaves the child
             up_key = child.keys[mid]
-            new_node.keys = child.keys[mid + 1:]
-            new_node.children = child.children[mid + 1:]
+            new_node.keys = child.keys[mid + 1 :]
+            new_node.children = child.children[mid + 1 :]
             child.keys = child.keys[:mid]
-            child.children = child.children[:mid + 1]
+            child.children = child.children[: mid + 1]
 
         parent.keys.insert(index, up_key)
         parent.children.insert(index + 1, new_node)
 
     def delete(self, key):
         if self.root is None or len(self.root.keys) == 0:
+            return False
+        # Check if key exists before attempting deletion
+        if self.search(key) is None:
             return False
         self._delete(self.root, key)
         # shrink tree if root emptied out
@@ -150,7 +154,10 @@ class BPlusTree:
         # try left, then right, then merge
         if index > 0 and len(node.children[index - 1].keys) > min_keys:
             self._borrow_from_prev(node, index)
-        elif index < len(node.children) - 1 and len(node.children[index + 1].keys) > min_keys:
+        elif (
+            index < len(node.children) - 1
+            and len(node.children[index + 1].keys) > min_keys
+        ):
             self._borrow_from_next(node, index)
         else:
             if index > 0:
@@ -285,4 +292,6 @@ class BPlusTree:
         else:
             # dashed edge for leaf linked list
             if node.next is not None:
-                dot.edge(node_id, str(id(node.next)), style="dashed", constraint="false")
+                dot.edge(
+                    node_id, str(id(node.next)), style="dashed", constraint="false"
+                )

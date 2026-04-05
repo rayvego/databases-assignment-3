@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api, useAuth } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface Allocation {
   allocationId: number;
@@ -124,7 +124,7 @@ export default function AllocationsPage() {
     }
   };
 
-  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "—");
+  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "-");
 
   return (
     <div className="p-6">

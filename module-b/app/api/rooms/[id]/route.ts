@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
-import { eq } from "drizzle-orm";
-import { db, room, allocation, maintenanceRequest } from "@/lib/db";
-import { requireAuth, requireAdmin, isNextResponse } from "@/lib/middleware";
 import { logAction } from "@/lib/audit";
+import { allocation, db, maintenanceRequest, room } from "@/lib/db";
+import { isNextResponse, requireAdmin, requireAuth } from "@/lib/middleware";
+import { eq } from "drizzle-orm";
+import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(
   request: NextRequest,
@@ -80,9 +80,9 @@ export async function DELETE(
     }
 
     db.transaction((tx) => {
-      // allocation.room_id is NOT NULL — delete dependent allocations
+      // allocation.room_id is NOT NULL - delete dependent allocations
       tx.delete(allocation).where(eq(allocation.roomId, roomId)).run();
-      // maintenance_request.room_id is nullable — null it out rather than deleting the request
+      // maintenance_request.room_id is nullable - null it out rather than deleting the request
       tx.update(maintenanceRequest).set({ roomId: null }).where(eq(maintenanceRequest.roomId, roomId)).run();
       tx.delete(room).where(eq(room.roomId, roomId)).run();
     });

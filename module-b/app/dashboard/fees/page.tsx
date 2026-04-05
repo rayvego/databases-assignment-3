@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api, useAuth } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface FeePayment {
   paymentId: number;
@@ -113,7 +113,7 @@ export default function FeesPage() {
     }
   };
 
-  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "—");
+  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "-");
 
   if (!isAdmin) {
     return (

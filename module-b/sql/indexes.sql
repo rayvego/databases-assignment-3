@@ -5,7 +5,7 @@
 -- Rationale:
 -- Point-lookup queries (WHERE col = ?) benefit enormously from B+ Tree indexes.
 -- Low-cardinality status columns (few distinct values, many rows per value) benefit
--- less from single-column indexes when returning a large fraction of the table —
+-- less from single-column indexes when returning a large fraction of the table -
 -- SQLite may opt for a full scan anyway (see benchmark results for status queries).
 
 -- allocation: most queried join table

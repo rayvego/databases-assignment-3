@@ -203,7 +203,7 @@ class PerformanceAnalyzer:
         ]
 
         fig = plt.figure(figsize=(18, 10))
-        fig.suptitle("BPlusTree vs BruteForceDB — Performance Benchmarks",
+        fig.suptitle("BPlusTree vs BruteForceDB - Performance Benchmarks",
                      fontsize=16, fontweight="bold", y=1.01)
 
         gs = gridspec.GridSpec(2, 3, figure=fig, hspace=0.45, wspace=0.35)

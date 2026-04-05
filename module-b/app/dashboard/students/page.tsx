@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api, useAuth } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface Student {
   studentId: number;
@@ -216,7 +216,7 @@ export default function StudentsPage() {
             {!editingStudent && (
               <>
                 <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">
-                  — member fields —
+                  - member fields -
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   {formField("name", "name", "text", true)}
@@ -241,7 +241,7 @@ export default function StudentsPage() {
               </>
             )}
             <p className="text-[10px] text-muted-foreground uppercase tracking-widest mb-2">
-              — student fields —
+              - student fields -
             </p>
             <div className="grid grid-cols-2 gap-3 mb-3">
               {formField("enrollment no", "enrollmentNo", "text", true)}
@@ -286,7 +286,7 @@ export default function StudentsPage() {
                 <tr key={s.studentId} className="border-b border-border hover:bg-muted/20">
                   <td className="py-2 pr-4 text-muted-foreground">{s.studentId}</td>
                   <td className="py-2 pr-4 text-foreground">{s.enrollmentNo}</td>
-                  <td className="py-2 pr-4 text-foreground">{s.name || "—"}</td>
+                  <td className="py-2 pr-4 text-foreground">{s.name || "-"}</td>
                   <td className="py-2 pr-4 text-muted-foreground">{s.course}</td>
                   <td className="py-2 pr-4 text-muted-foreground">{s.batchYear}</td>
                   <td className="py-2 pr-4 text-muted-foreground">{s.guardianName}</td>

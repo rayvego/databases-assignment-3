@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface StatBlock {
   label: string;
@@ -97,7 +97,7 @@ export default function DashboardOverview() {
             </div>
             <div className="font-black text-primary leading-none tracking-tighter" style={{ fontSize: "clamp(3rem, 6vw, 5rem)" }}>
               {block.loading ? (
-                <span className="text-muted-foreground text-2xl font-normal">—</span>
+                <span className="text-muted-foreground text-2xl font-normal">-</span>
               ) : (
                 block.value
               )}

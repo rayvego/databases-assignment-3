@@ -1,5 +1,5 @@
 class BruteForceDB:
-    # plain list, no indexing, all ops are O(n) — used for comparison
+    # plain list, no indexing, all ops are O(n) - used for comparison
 
     def __init__(self):
         self.data = []  # list of (key, value) tuples

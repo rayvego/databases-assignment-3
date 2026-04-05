@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { api, useAuth } from "@/lib/api";
+import { useEffect, useState } from "react";
 
 interface MaintenanceRequest {
   requestId: number;
@@ -113,7 +113,7 @@ export default function MaintenancePage() {
     }
   };
 
-  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "—");
+  const fmt = (v?: string) => (v ? new Date(v).toLocaleDateString() : "-");
 
   return (
     <div className="p-6">
@@ -219,7 +219,7 @@ export default function MaintenancePage() {
               {requests.map((r) => (
                 <tr key={r.requestId} className="border-b border-border hover:bg-muted/20">
                   <td className="py-2 pr-4 text-muted-foreground">{r.requestId}</td>
-                  <td className="py-2 pr-4 text-muted-foreground">{r.roomId ?? "—"}</td>
+                  <td className="py-2 pr-4 text-muted-foreground">{r.roomId ?? "-"}</td>
                   <td className="py-2 pr-4 text-foreground max-w-[120px] truncate">{r.title}</td>
                   <td className="py-2 pr-4">
                     <PriorityBadge priority={r.priority} />

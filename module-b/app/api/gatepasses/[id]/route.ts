@@ -44,6 +44,28 @@ export async function PUT(
 
   try {
     const body = await request.json();
+
+    // If trying to approve/reject, check current status to prevent race conditions
+    if (body.status === "Approved" || body.status === "Rejected") {
+      const existing = await db
+        .select()
+        .from(gatePass)
+        .where(eq(gatePass.passId, passId));
+
+      if (existing.length === 0) {
+        return NextResponse.json(
+          { error: "Gate pass not found" },
+          { status: 404 },
+        );
+      }
+      if (existing[0].status !== "Pending") {
+        return NextResponse.json(
+          { error: "Gate pass has already been actioned" },
+          { status: 409 },
+        );
+      }
+    }
+
     const result = await db
       .update(gatePass)
       .set(body)

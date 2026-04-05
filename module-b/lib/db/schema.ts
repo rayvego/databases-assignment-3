@@ -149,7 +149,7 @@ export const feePayment = sqliteTable("fee_payment", {
     .default("Pending"),
 });
 
-// users and audit — defined after member since they reference it
+// users and audit - defined after member since they reference it
 export const users = sqliteTable("users", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   username: text("username").notNull().unique(),

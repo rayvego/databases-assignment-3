@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next"
 import { JetBrains_Mono } from "next/font/google"
 
-import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import "./globals.css"
 
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "CheckInOut — Hostel Management",
+  title: "CheckInOut - Hostel Management",
   description: "Secure hostel management system with RBAC, audit logging, and indexed SQLite storage.",
 }
 

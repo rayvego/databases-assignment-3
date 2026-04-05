@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const FEATURES = [
   ["auth", "JWT HS256 · 7-day expiry · bcrypt password hashing"],
-  ["rbac", "admin:full_crud / user:read+request — enforced per route"],
+  ["rbac", "admin:full_crud / user:read+request - enforced per route"],
   ["audit", "every INSERT/UPDATE/DELETE → audit_log table + audit.log file"],
   ["index", "9 SQL B+ Tree indexes · 5–15× speedup on FK lookups"],
   ["stack", "Next.js 16 · Drizzle ORM · SQLite · TypeScript"],
